@@ -1,4 +1,4 @@
-// Test utilities for card/deck creation and engine initialization
+﻿// Test utilities for card/deck creation and engine initialization
 
 import {
   GameEngine,
@@ -93,7 +93,7 @@ export function makeTestDeck(size: number = 20): CardInstance[] {
   ];
 
   for (let i = 0; i < size; i++) {
-    const def = { ...definitions[i % definitions.length], id: deck_ };
+    const def = { ...definitions[i % definitions.length], id: "deck_" + i };
     cards.push(createCardInstance(def));
   }
 
