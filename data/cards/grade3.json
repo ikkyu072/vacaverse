@@ -1,1 +1,197 @@
-[]
+[
+  {
+    "id": "vaca_g3_purisanam",
+    "name": "ปุริสานํ",
+    "type": "UNIT",
+    "grade": 3,
+    "power": 3,
+    "guard": 0,
+    "drive": 2,
+    "clan": "บาลีไวยากรณ์",
+    "race": "ปุงลิงค์",
+    "image": "vaca_g3_purisanam.png",
+    "quantity": 1,
+    "skills": ["skill_g3_purisanam_attack"],
+    "skillDefinitions": [
+      {
+        "id": "skill_g3_purisanam_attack",
+        "name": "ปุริสานํ Attack Auto",
+        "description": "หลังจากที่ยูนิทนี้โจมตี สามารถจ่ายคอสโดยโดนดาเมจ 2 เพื่อเปิดการ์ดใบบนสุดของเด็ค ถ้าเป็นยูนิทให้คอลลงสนาม ยูนิทนั้นจะไม่สามารถป้องกันจากการโจมตีในแดนพิทักษ์ด้วยการ์ดเกรด 0 ยูนิททั่วไปจากอีกฝั่งได้ ถ้าไม่ใช่ให้นำขึ้นมือแล้วจั่วการ์ด 1 ใบ",
+        "timing": "ON_ATTACK",
+        "condition": null,
+        "cost": {
+          "selfDamage": 2
+        },
+        "effects": [
+          {
+            "type": "RESTRICT_GUARD",
+            "target": {
+              "type": "OPPONENT"
+            },
+            "amount": null,
+            "duration": "UNTIL_END_OF_BATTLE"
+          },
+          {
+            "type": "REVEAL_TOP",
+            "target": {
+              "type": "PLAYER"
+            },
+            "amount": 1,
+            "duration": "INSTANT"
+          }
+        ],
+        "usesPerTurn": null
+      }
+    ]
+  },
+  {
+    "id": "vaca_g3_purisa",
+    "name": "ปุริสา",
+    "type": "UNIT",
+    "grade": 3,
+    "power": 3,
+    "guard": 0,
+    "drive": 2,
+    "clan": "บาลีไวยากรณ์",
+    "race": "ปุงลิงค์",
+    "image": "vaca_g3_purisa.png",
+    "quantity": 2,
+    "skills": ["skill_g3_purisa_act"],
+    "skillDefinitions": [
+      {
+        "id": "skill_g3_purisa_act",
+        "name": "ปุริสา Act",
+        "description": "สามารถจ่ายคอสโดยโดนดาเมจ 3 เพื่อเปิดการ์ดใบบนสุด 2 ใบ ถ้าเป็นยูนิท ให้คอลยูนิทนั้นลงสนามและพลังโจมตี +4 ถ้าไม่ใช่ให้นำขึ้นมือ",
+        "timing": "MAIN_PHASE",
+        "condition": null,
+        "cost": {
+          "selfDamage": 3
+        },
+        "effects": [
+          {
+            "type": "REVEAL_TOP",
+            "target": {
+              "type": "PLAYER"
+            },
+            "amount": 2,
+            "duration": "INSTANT"
+          },
+          {
+            "type": "POWER_UP",
+            "target": {
+              "type": "CHOOSE_YOUR_UNIT"
+            },
+            "amount": 4,
+            "duration": "UNTIL_END_OF_TURN"
+          }
+        ],
+        "usesPerTurn": null
+      }
+    ]
+  },
+  {
+    "id": "vaca_g3_purisa_vocative",
+    "name": "ปุริส",
+    "type": "UNIT",
+    "grade": 3,
+    "power": 3,
+    "guard": 0,
+    "drive": 2,
+    "clan": "บาลีไวยากรณ์",
+    "race": "ปุงลิงค์",
+    "image": "vaca_g3_purisa_vocative.png",
+    "quantity": 1,
+    "skills": ["skill_g3_purisa_vocative_auto"],
+    "skillDefinitions": [
+      {
+        "id": "skill_g3_purisa_vocative_auto",
+        "name": "ปุริส Auto",
+        "description": "สามารถจ่ายคอสโดยโดนดาเมจ 2 เพื่อค้นหาการ์ดจากเด็คที่ลงท้ายด้วย \"สฺส\" นำขึ้นมือ แล้วสับกองการ์ด",
+        "timing": "ON_ATTACK",
+        "condition": null,
+        "cost": {
+          "selfDamage": 2
+        },
+        "effects": [
+          {
+            "type": "SEARCH",
+            "target": {
+              "type": "PLAYER"
+            },
+            "amount": 1,
+            "duration": "INSTANT",
+            "source": "DECK"
+          }
+        ],
+        "usesPerTurn": null
+      }
+    ]
+  },
+  {
+    "id": "vaca_g3_puriso",
+    "name": "ปุริโส",
+    "type": "UNIT",
+    "grade": 3,
+    "power": 4,
+    "guard": 0,
+    "drive": 2,
+    "clan": "บาลีไวยากรณ์",
+    "race": "ปุงลิงค์",
+    "image": "vaca_g3_puriso.png",
+    "quantity": 2,
+    "skills": ["skill_g3_puriso_act", "skill_g3_puriso_auto"],
+    "skillDefinitions": [
+      {
+        "id": "skill_g3_puriso_act",
+        "name": "ปุริโส Act",
+        "description": "สามารถจ่ายคอสโดยทิ้งการ์ดบนมือ 2 ใบ เพื่อให้ไดร์ฟของยูนิทนี้เพิ่มขึ้น +1",
+        "timing": "MAIN_PHASE",
+        "condition": null,
+        "cost": {
+          "discardFromHand": 2
+        },
+        "effects": [
+          {
+            "type": "DRIVE_UP",
+            "target": {
+              "type": "SELF"
+            },
+            "amount": 1,
+            "duration": "UNTIL_END_OF_TURN"
+          }
+        ],
+        "usesPerTurn": null
+      },
+      {
+        "id": "skill_g3_puriso_auto",
+        "name": "ปุริโส Auto",
+        "description": "หลังจากที่ยูนิทนี้โจมตี สามารถจ่ายคอสโดยโดนดาเมจ 4 และนำ Sideยูนิทในสนาม 4 ใบเข้าสู่โซล เพื่อสแตนยูนิทนี้ แล้วไดร์ฟของยูนิทนี้ลดลง -1",
+        "timing": "ON_ATTACK",
+        "condition": null,
+        "cost": {
+          "selfDamage": 4,
+          "sendUnitsToSoul": 4
+        },
+        "effects": [
+          {
+            "type": "STAND",
+            "target": {
+              "type": "SELF"
+            },
+            "amount": null,
+            "duration": "INSTANT"
+          },
+          {
+            "type": "DRIVE_DOWN",
+            "target": {
+              "type": "SELF"
+            },
+            "amount": 1,
+            "duration": "UNTIL_END_OF_TURN"
+          }
+        ],
+        "usesPerTurn": null
+      }
+    ]
+  }
+]

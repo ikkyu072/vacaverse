@@ -18,7 +18,9 @@ import { validateDeclareBoost } from './validators/boost-validator.js';
 import { validateDeclareGuard } from './validators/guard-validator.js';
 import { validateDriveCheck } from './validators/drive-check-validator.js';
 import { validateResolveBattle } from './validators/resolve-battle-validator.js';
-import { createFieldUnit, restUnit } from './models/unit.js';
+import { validateActivateSkill } from './validators/skill-validator.js';
+import { activateSkill } from './systems/skill-system.js';
+import { createFieldUnit, restUnit, removeModifiersByDuration, ModifierDuration } from './models/unit.js';
 import { removeCard, drawFromTop } from './zones/zone-operations.js';
 
 export type GameEventListener = (event: GameEvent) => void;
@@ -102,6 +104,8 @@ export class GameEngine {
         return this._soulBlast(action);
       case ActionType.APPLY_DAMAGE:
         return this._applyDamage(action);
+      case ActionType.ACTIVATE_SKILL:
+        return this._activateSkill(action as any);
       case ActionType.APPLY_HEAL:
         return this._applyHeal(action);
       default:
@@ -284,7 +288,9 @@ export class GameEngine {
       targetInstanceId = opponent.sideUnits[action.targetSlot as SlotId]!.cardInstanceId;
     }
 
-    const driveCount = Math.max(0, baseDrive + player.driveModifier);
+    const attackerUnit = action.attackerSlot === 'MAIN_UNIT' ? player.mainUnit! : player.sideUnits[action.attackerSlot as SlotId]!;
+    const attackerDrive = action.attackerSlot === 'MAIN_UNIT' ? baseDrive : attackerUnit.currentDrive;
+    const driveCount = Math.max(0, attackerDrive + player.driveModifier);
 
     const battleState: BattleState = {
       step: BattleStep.SELECT_ATTACKER,
@@ -296,7 +302,7 @@ export class GameEngine {
       guardCards: [],
       totalGuardValue: 0,
       driveCheckedCards: [],
-      drivesRemaining: action.attackerSlot === 'MAIN_UNIT' ? driveCount : 0,
+      drivesRemaining: (action.attackerSlot === 'MAIN_UNIT' || attackerDrive > 0) ? driveCount : 0,
       boostPower: 0,
       boosterInstanceId: null,
     };
@@ -460,7 +466,7 @@ export class GameEngine {
 
     const totalAttack = attackerPower + bs.boostPower;
     const totalDefense = targetPower + bs.totalGuardValue;
-    const damage = totalAttack - totalDefense;
+    const damage = bs.preventDamage ? 0 : totalAttack - totalDefense;
 
     if (damage > 0) {
       if (bs.targetSlot === 'MAIN_UNIT') {
@@ -484,6 +490,19 @@ export class GameEngine {
       guardianZone: [],
       dropZone: newDropZone,
     });
+
+    // Clear UNTIL_END_OF_BATTLE modifiers for both players
+    for (const pid of ['player1', 'player2'] as PlayerId[]) {
+      const p = state.players[pid];
+      let mainUnit = p.mainUnit;
+      if (mainUnit) mainUnit = removeModifiersByDuration(mainUnit, ModifierDuration.UNTIL_END_OF_BATTLE);
+      const sideUnits = { ...p.sideUnits };
+      for (const slot of Object.values(SlotId)) {
+        const u = sideUnits[slot];
+        if (u) sideUnits[slot] = removeModifiersByDuration(u, ModifierDuration.UNTIL_END_OF_BATTLE);
+      }
+      state = updatePlayer(state, pid, { mainUnit, sideUnits });
+    }
 
     return this._accept({
       ...state,
@@ -599,6 +618,17 @@ export class GameEngine {
       previousDamage: target.damage,
       newDamage,
     }));
+  }
+
+  private _activateSkill(action: GameAction & { cardInstanceId: string; skillId: string; targetInstanceIds?: string[]; targetSlot?: SlotId }): ActionResult {
+    const validation = validateActivateSkill(this._state, action.player, action.cardInstanceId, action.skillId);
+    if (!validation.valid) return this._reject(validation.reason!);
+
+    const result = activateSkill(this._state, action.player, action.cardInstanceId, action.skillId, action.targetInstanceIds, action.targetSlot);
+    if (!result.success) {
+      return this._reject(result.error!);
+    }
+    return this._accept(result.state);
   }
 
   private _accept(state: GameState): ActionResult {

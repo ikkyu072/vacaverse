@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VācāVerse — Pali Card Battle Game</title>
+  </head>
+  <body>
+    <div id="game-app">
+      <!-- Sidebar Left: Emperor Zones -->
+      <aside id="emperor-sidebar" class="sidebar">
+        <div class="zone-header">Emperor Zones</div>
+        <div class="emperor-slot-container opponent">
+          <div class="player-label">Opponent</div>
+          <div id="opponent-emperor" class="card-slot empty" data-zone="EMPEROR" data-player="player2">
+            <span class="slot-label">Emperor</span>
+          </div>
+        </div>
+        
+        <div class="emperor-slot-container player">
+          <div class="player-label">Player</div>
+          <div id="player-emperor" class="card-slot empty" data-zone="EMPEROR" data-player="player1">
+            <span class="slot-label">Emperor</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Region: Game Boards & Guardian Zone -->
+      <main id="board-center">
+        <!-- Opponent Field (Mirrored) -->
+        <section id="opponent-field" class="field">
+          <div class="player-hud">
+            <span class="player-name" id="opponent-name">Opponent</span>
+            <div class="player-stats">
+              <span class="hud-stat">Damage: <strong id="opponent-damage">0</strong>/6</span>
+              <span class="hud-stat">Hand: <strong id="opponent-hand-count">0</strong></span>
+            </div>
+          </div>
+          
+          <div class="field-grid">
+            <!-- Opponent Back Row (Top) -->
+            <div class="row back-row">
+              <div id="opponent-BACK_LEFT" class="card-slot empty" data-zone="FIELD" data-slot="BACK_LEFT" data-player="player2">
+                <span class="slot-label">Back Left</span>
+              </div>
+              <div id="opponent-BACK_MID" class="card-slot empty" data-zone="FIELD" data-slot="BACK_MID" data-player="player2">
+                <span class="slot-label">Back Mid</span>
+              </div>
+              <div id="opponent-BACK_RIGHT" class="card-slot empty" data-zone="FIELD" data-slot="BACK_RIGHT" data-player="player2">
+                <span class="slot-label">Back Right</span>
+              </div>
+            </div>
+            
+            <!-- Opponent Front Row (Bottom, facing Player) -->
+            <div class="row front-row">
+              <div id="opponent-FRONT_LEFT" class="card-slot empty" data-zone="FIELD" data-slot="FRONT_LEFT" data-player="player2">
+                <span class="slot-label">Front Left</span>
+              </div>
+              <div id="opponent-MAIN_UNIT" class="card-slot empty" data-zone="FIELD" data-slot="MAIN_UNIT" data-player="player2">
+                <span class="slot-label">Main Unit</span>
+              </div>
+              <div id="opponent-FRONT_RIGHT" class="card-slot empty" data-zone="FIELD" data-slot="FRONT_RIGHT" data-player="player2">
+                <span class="slot-label">Front Right</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Guardian Zone (Shared Central Area) -->
+        <section id="guardian-zone-section">
+          <div class="zone-header">แดนพิทักษ์สมบูรณ์ (Guardian Zone)</div>
+          <div id="guardian-zone" class="guardian-grid">
+            <div class="guardian-placeholder">No Guardians Active</div>
+          </div>
+        </section>
+
+        <!-- Player Field -->
+        <section id="player-field" class="field">
+          <div class="field-grid">
+            <!-- Player Front Row (Top, facing Opponent) -->
+            <div class="row front-row">
+              <div id="player-FRONT_LEFT" class="card-slot empty" data-zone="FIELD" data-slot="FRONT_LEFT" data-player="player1">
+                <span class="slot-label">Front Left</span>
+              </div>
+              <div id="player-MAIN_UNIT" class="card-slot empty" data-zone="FIELD" data-slot="MAIN_UNIT" data-player="player1">
+                <span class="slot-label">Main Unit</span>
+              </div>
+              <div id="player-FRONT_RIGHT" class="card-slot empty" data-zone="FIELD" data-slot="FRONT_RIGHT" data-player="player1">
+                <span class="slot-label">Front Right</span>
+              </div>
+            </div>
+            
+            <!-- Player Back Row (Bottom) -->
+            <div class="row back-row">
+              <div id="player-BACK_LEFT" class="card-slot empty" data-zone="FIELD" data-slot="BACK_LEFT" data-player="player1">
+                <span class="slot-label">Back Left</span>
+              </div>
+              <div id="player-BACK_MID" class="card-slot empty" data-zone="FIELD" data-slot="BACK_MID" data-player="player1">
+                <span class="slot-label">Back Mid</span>
+              </div>
+              <div id="player-BACK_RIGHT" class="card-slot empty" data-zone="FIELD" data-slot="BACK_RIGHT" data-player="player1">
+                <span class="slot-label">Back Right</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="player-hud">
+            <span class="player-name" id="player-name">Player 1</span>
+            <div class="player-stats">
+              <span class="hud-stat">Damage: <strong id="player-damage">0</strong>/6</span>
+              <span class="hud-stat">Hand: <strong id="player-hand-count">0</strong></span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Sidebar Right: Event, Deck & Drop Zones -->
+      <aside id="deck-sidebar" class="sidebar">
+        <!-- Opponent side zones -->
+        <div class="sidebar-zones-group opponent">
+          <div id="opponent-event-zone" class="card-slot empty" data-zone="EVENT" data-player="player2">
+            <span class="slot-label">Event</span>
+          </div>
+          <div class="deck-drop-row">
+            <div id="opponent-deck-zone" class="card-slot deck" data-zone="DECK" data-player="player2">
+              <span class="slot-label">Deck (<span id="opponent-deck-count">0</span>)</span>
+            </div>
+            <div id="opponent-drop-zone" class="card-slot drop" data-zone="DROP" data-player="player2">
+              <span class="slot-label">Drop</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- System Controls / Phase Panel -->
+        <div id="control-panel">
+          <div id="phase-display">STAND PHASE</div>
+          <div id="turn-display">Turn 1 (Player 1)</div>
+          <button id="btn-next-phase" class="action-btn">Next Phase</button>
+          <div id="action-helper-text">Select an action or card.</div>
+        </div>
+
+        <!-- Player side zones -->
+        <div class="sidebar-zones-group player">
+          <div id="player-event-zone" class="card-slot empty" data-zone="EVENT" data-player="player1">
+            <span class="slot-label">Event</span>
+          </div>
+          <div class="deck-drop-row">
+            <div id="player-deck-zone" class="card-slot deck" data-zone="DECK" data-player="player1">
+              <span class="slot-label">Deck (<span id="player-deck-count">0</span>)</span>
+            </div>
+            <div id="player-drop-zone" class="card-slot drop" data-zone="DROP" data-player="player1">
+              <span class="slot-label">Drop</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Bottom Panel: Player Hand -->
+      <footer id="player-hand-section">
+        <div class="hand-label">Your Hand</div>
+        <div id="player-hand" class="hand-container">
+          <!-- Hand cards will render dynamically here -->
+        </div>
+      </footer>
+    </div>
+    
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

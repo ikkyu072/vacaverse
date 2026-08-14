@@ -1,4 +1,4 @@
-// Public API barrel exports
+﻿// Public API barrel exports
 
 export { Phase, PHASE_ORDER, BattleStep } from './constants/phases.js';
 export { ZoneId, SlotId } from './constants/zones.js';

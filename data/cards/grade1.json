@@ -1,1 +1,158 @@
-[]
+[
+  {
+    "id": "vaca_g1_purisassa_of",
+    "name": "ปุริสสฺส แห่ง ของ",
+    "type": "UNIT",
+    "grade": 1,
+    "power": 1,
+    "guard": 2,
+    "drive": 1,
+    "clan": "บาลีไวยากรณ์",
+    "race": "ปุงลิงค์",
+    "image": "vaca_g1_purisassa_of.png",
+    "quantity": 2,
+    "skills": ["skill_g1_purisassa_of_cont"],
+    "skillDefinitions": [
+      {
+        "id": "skill_g1_purisassa_of_cont",
+        "name": "ปุริสสฺส แห่ง ของ Cont",
+        "description": "ในเทิร์นของคุณ พลังโจมตี +3 ตามจำนวนการ์ดที่มีคำว่า \"สฺส\" ทุกๆ 2 ใบในสนาม",
+        "timing": "CONTINUOUS",
+        "condition": null,
+        "cost": null,
+        "effects": [
+          {
+            "type": "POWER_UP",
+            "target": {
+              "type": "SELF"
+            },
+            "amount": 3,
+            "duration": "PERMANENT"
+          }
+        ],
+        "usesPerTurn": null
+      }
+    ]
+  },
+  {
+    "id": "vaca_g1_purisena",
+    "name": "ปุริเสน",
+    "type": "UNIT",
+    "grade": 1,
+    "power": 1,
+    "guard": 2,
+    "drive": 1,
+    "clan": "บาลีไวยากรณ์",
+    "race": "ปุงลิงค์",
+    "image": "vaca_g1_purisena.png",
+    "quantity": 2,
+    "skills": ["skill_g1_purisena_boost"],
+    "skillDefinitions": [
+      {
+        "id": "skill_g1_purisena_boost",
+        "name": "ปุริเสน Boost Auto",
+        "description": "เมื่อยูนิทที่ถูกยูนิทนี้บูสท์ โจมตีแล้วทำดาเมจเข้า จั่วการ์ด 1 ใบ",
+        "timing": "ON_BOOST",
+        "condition": null,
+        "cost": null,
+        "effects": [
+          {
+            "type": "DRAW",
+            "target": {
+              "type": "PLAYER"
+            },
+            "amount": 1,
+            "duration": "INSTANT"
+          }
+        ],
+        "usesPerTurn": null
+      }
+    ]
+  },
+  {
+    "id": "vaca_g1_purisehi_purisebi",
+    "name": "ปุริเสหิ ปุริเสภิ",
+    "type": "UNIT",
+    "grade": 1,
+    "power": 2,
+    "guard": 1,
+    "drive": 1,
+    "clan": "บาลีไวยากรณ์",
+    "race": "ปุงลิงค์",
+    "image": "vaca_g1_purisehi_purisebi.png",
+    "quantity": 2,
+    "skills": ["skill_g1_purisehi_purisebi_attack"],
+    "skillDefinitions": [
+      {
+        "id": "skill_g1_purisehi_purisebi_attack",
+        "name": "ปุริเสหิ ปุริเสภิ Attack Auto",
+        "description": "หลังจากที่ยูนิทโจมตี จั่วการ์ด 1 ใบ แล้วทิ้งการ์ด 1 ใบ",
+        "timing": "ON_ATTACK",
+        "condition": null,
+        "cost": null,
+        "effects": [
+          {
+            "type": "DRAW",
+            "target": {
+              "type": "PLAYER"
+            },
+            "amount": 1,
+            "duration": "INSTANT"
+          },
+          {
+            "type": "DISCARD",
+            "target": {
+              "type": "PLAYER"
+            },
+            "amount": 1,
+            "duration": "INSTANT"
+          }
+        ],
+        "usesPerTurn": null
+      }
+    ]
+  },
+  {
+    "id": "vaca_g1_purisesu",
+    "name": "ปุริเสสุ",
+    "type": "UNIT",
+    "grade": 1,
+    "power": 1,
+    "guard": 2,
+    "drive": 1,
+    "clan": "บาลีไวยากรณ์",
+    "race": "ปุงลิงค์",
+    "image": "vaca_g1_purisesu.png",
+    "quantity": 4,
+    "skills": ["skill_g1_purisesu_call"],
+    "skillDefinitions": [
+      {
+        "id": "skill_g1_purisesu_call",
+        "name": "ปุริเสสุ Call Auto",
+        "description": "เมื่อยูนิทนี้ลงสนาม โซลชาจ และจั่วการ์ด 1 ใบ",
+        "timing": "ON_CALL",
+        "condition": null,
+        "cost": null,
+        "effects": [
+          {
+            "type": "SOUL_CHARGE",
+            "target": {
+              "type": "PLAYER"
+            },
+            "amount": 1,
+            "duration": "INSTANT"
+          },
+          {
+            "type": "DRAW",
+            "target": {
+              "type": "PLAYER"
+            },
+            "amount": 1,
+            "duration": "INSTANT"
+          }
+        ],
+        "usesPerTurn": null
+      }
+    ]
+  }
+]

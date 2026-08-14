@@ -1,1 +1,195 @@
-[]
+[
+  {
+    "id": "vaca_g2_purisassa_for",
+    "name": "ปุริสสฺส แก่ เพื่อ ต่อ",
+    "type": "UNIT",
+    "grade": 2,
+    "power": 2,
+    "guard": 2,
+    "drive": 1,
+    "clan": "บาลีไวยากรณ์",
+    "race": "ปุงลิงค์",
+    "image": "vaca_g2_purisassa_for.png",
+    "quantity": 2,
+    "skills": ["skill_g2_purisassa_for_cont"],
+    "skillDefinitions": [
+      {
+        "id": "skill_g2_purisassa_for_cont",
+        "name": "ปุริสสฺส แก่ เพื่อ ต่อ Cont",
+        "description": "ในเทิร์นของคุณ พลังโจมตี +2 ตามจำนวนการ์ดที่มีคำว่า \"สฺส\" ทุกๆ 2 ใบในสนาม",
+        "timing": "CONTINUOUS",
+        "condition": null,
+        "cost": null,
+        "effects": [
+          {
+            "type": "POWER_UP",
+            "target": {
+              "type": "SELF"
+            },
+            "amount": 2,
+            "duration": "PERMANENT"
+          }
+        ],
+        "usesPerTurn": null
+      }
+    ]
+  },
+  {
+    "id": "vaca_g2_purisam_purise",
+    "name": "ปุริสํ/ปุริเส",
+    "type": "UNIT",
+    "grade": 2,
+    "power": 2,
+    "guard": 1,
+    "drive": 1,
+    "clan": "บาลีไวยากรณ์",
+    "race": "ปุงลิงค์",
+    "image": "vaca_g2_purisam_purise.png",
+    "quantity": 2,
+    "skills": ["skill_g2_purisam_purise_attack"],
+    "skillDefinitions": [
+      {
+        "id": "skill_g2_purisam_purise_attack",
+        "name": "ปุริสํ/ปุริเส Attack Auto",
+        "description": "เมื่อยูนิทนี้โจมตี ถ้ามีเมนยูนิทเผ่าปุงลิงค์ สามารถจ่ายคอสโดยนำยูนิทนี้เข้าโซล เพื่อเลือกยูนิท 1 ใบในสนาม พลังโจมตี +2",
+        "timing": "ON_ATTACK",
+        "condition": null,
+        "cost": null,
+        "effects": [
+          {
+            "type": "SEND_TO_SOUL",
+            "target": {
+              "type": "SELF"
+            },
+            "amount": 1,
+            "duration": "PERMANENT"
+          },
+          {
+            "type": "POWER_UP",
+            "target": {
+              "type": "CHOOSE_YOUR_UNIT"
+            },
+            "amount": 2,
+            "duration": "UNTIL_END_OF_TURN"
+          }
+        ],
+        "usesPerTurn": null
+      }
+    ]
+  },
+  {
+    "id": "vaca_g2_purisaya",
+    "name": "ปุริสาย ปุริสตฺถํ",
+    "type": "UNIT",
+    "grade": 2,
+    "power": 2,
+    "guard": 1,
+    "drive": 1,
+    "clan": "บาลีไวยากรณ์",
+    "race": "ปุงลิงค์",
+    "image": "vaca_g2_purisaya.png",
+    "quantity": 2,
+    "skills": ["skill_g2_purisaya_guard"],
+    "skillDefinitions": [
+      {
+        "id": "skill_g2_purisaya_guard",
+        "name": "ปุริสาย ปุริสตฺถํ Guard Auto",
+        "description": "เมื่อคอลลงแดนพิทักษ์ ถ้าเมนยูนิทของคุณเป็นเผ่าปุงลิงค์ ยูนิทนี้พลังป้องกันเพิ่มขึ้น +3",
+        "timing": "ON_CALL",
+        "condition": null,
+        "cost": null,
+        "effects": [
+          {
+            "type": "GUARD_UP",
+            "target": {
+              "type": "SELF"
+            },
+            "amount": 3,
+            "duration": "UNTIL_END_OF_BATTLE"
+          }
+        ],
+        "usesPerTurn": null
+      }
+    ]
+  },
+  {
+    "id": "vaca_g2_purisasma",
+    "name": "ปุริสสฺมา ปุริสมฺหา ปุริสา",
+    "type": "UNIT",
+    "grade": 2,
+    "power": 2,
+    "guard": 2,
+    "drive": 1,
+    "clan": "บาลีไวยากรณ์",
+    "race": "ปุงลิงค์",
+    "image": "vaca_g2_purisasma.png",
+    "quantity": 2,
+    "skills": ["skill_g2_purisasma_attack"],
+    "skillDefinitions": [
+      {
+        "id": "skill_g2_purisasma_attack",
+        "name": "ปุริสสฺมา ปุริสมฺหา ปุริสา Attack Auto",
+        "description": "หลังจากที่ยูนิทนี้โจมตี ทำลายการ์ด 1 ใบอื่นในสนาม แล้วจั่วการ์ด 2 ใบ",
+        "timing": "ON_ATTACK",
+        "condition": null,
+        "cost": null,
+        "effects": [
+          {
+            "type": "DESTROY",
+            "target": {
+              "type": "CHOOSE_YOUR_UNIT"
+            },
+            "amount": 1,
+            "duration": "INSTANT"
+          },
+          {
+            "type": "DRAW",
+            "target": {
+              "type": "PLAYER"
+            },
+            "amount": 2,
+            "duration": "INSTANT"
+          }
+        ],
+        "usesPerTurn": null
+      }
+    ]
+  },
+  {
+    "id": "vaca_g2_purisasmin",
+    "name": "ปุริสสฺมิํ ปุริสมฺหิ ปุริเส",
+    "type": "UNIT",
+    "grade": 2,
+    "power": 2,
+    "guard": 2,
+    "drive": 1,
+    "clan": "บาลีไวยากรณ์",
+    "race": "ปุงลิงค์",
+    "image": "vaca_g2_purisasmin.png",
+    "quantity": 2,
+    "skills": ["skill_g2_purisasmin_attack"],
+    "skillDefinitions": [
+      {
+        "id": "skill_g2_purisasmin_attack",
+        "name": "ปุริสสฺมิํ ปุริสมฺหิ ปุริเส Attack Auto",
+        "description": "หลังจากที่ยูนิทนี้โจมตี สามารถจ่ายคอสโดยโดนดาเมจ 1 เพื่อเปิดการ์ดใบบนสุดของเด็ค ถ้าเป็นยูนิทให้คอลลงสนาม ถ้าไม่ใช่ให้นำขึ้นมือ",
+        "timing": "ON_ATTACK",
+        "condition": null,
+        "cost": {
+          "selfDamage": 1
+        },
+        "effects": [
+          {
+            "type": "REVEAL_TOP",
+            "target": {
+              "type": "PLAYER"
+            },
+            "amount": 1,
+            "duration": "INSTANT"
+          }
+        ],
+        "usesPerTurn": null
+      }
+    ]
+  }
+]

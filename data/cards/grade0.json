@@ -1,1 +1,271 @@
-[]
+[
+  {
+    "id": "vaca_g0_pid_sap",
+    "name": "ผิดศัพท์",
+    "type": "QUICK_UNIT",
+    "grade": 0,
+    "power": 1,
+    "guard": 6,
+    "drive": 1,
+    "clan": "บาลีไวยากรณ์",
+    "race": "วาจา",
+    "image": "vaca_g0_pid_sap.png",
+    "quantity": 4,
+    "skills": ["skill_g0_pid_sap_drive", "skill_g0_pid_sap_main"],
+    "skillDefinitions": [
+      {
+        "id": "skill_g0_pid_sap_drive",
+        "name": "ผิดศัพท์ Drive Check",
+        "description": "เมื่อไดร์ฟเช็คพบยูนิทนี้ เลือกยูนิท 1 ใบ พลังโจมตี +1 และจั่วการ์ด 1 ใบ",
+        "timing": "ON_DRIVE_CHECK",
+        "condition": null,
+        "cost": null,
+        "effects": [
+          {
+            "type": "POWER_UP",
+            "target": {
+              "type": "CHOOSE_YOUR_UNIT"
+            },
+            "amount": 1,
+            "duration": "UNTIL_END_OF_TURN"
+          },
+          {
+            "type": "DRAW",
+            "target": {
+              "type": "PLAYER"
+            },
+            "amount": 1,
+            "duration": "INSTANT"
+          }
+        ],
+        "usesPerTurn": null
+      },
+      {
+        "id": "skill_g0_pid_sap_main",
+        "name": "ผิดศัพท์ Side Unit",
+        "description": "ทิ้งการ์ดบนมือ 1 ใบ แล้วจั่วการ์ด 2 ใบ",
+        "timing": "MAIN_PHASE",
+        "condition": null,
+        "cost": {
+          "discardFromHand": 1
+        },
+        "effects": [
+          {
+            "type": "DRAW",
+            "target": {
+              "type": "PLAYER"
+            },
+            "amount": 2,
+            "duration": "INSTANT"
+          }
+        ],
+        "usesPerTurn": 1
+      }
+    ]
+  },
+  {
+    "id": "vaca_g0_pid_prayok",
+    "name": "ผิดประโยค",
+    "type": "QUICK_UNIT",
+    "grade": 0,
+    "power": 1,
+    "guard": 6,
+    "drive": 1,
+    "clan": "บาลีไวยากรณ์",
+    "race": "วาจา",
+    "image": "vaca_g0_pid_prayok.png",
+    "quantity": 4,
+    "skills": ["skill_g0_pid_prayok_drive"],
+    "skillDefinitions": [
+      {
+        "id": "skill_g0_pid_prayok_drive",
+        "name": "ผิดประโยค Drive Check",
+        "description": "เมื่อไดร์ฟเช็คพบยูนิทนี้ เลือกยูนิท 2 ใบ พลังโจมตี +2 และฮีล 2 หน่วย",
+        "timing": "ON_DRIVE_CHECK",
+        "condition": null,
+        "cost": null,
+        "effects": [
+          {
+            "type": "POWER_UP",
+            "target": {
+              "type": "CHOOSE_YOUR_UNIT",
+              "count": 2
+            },
+            "amount": 2,
+            "duration": "UNTIL_END_OF_TURN"
+          },
+          {
+            "type": "HEAL",
+            "target": {
+              "type": "PLAYER"
+            },
+            "amount": 2,
+            "duration": "INSTANT"
+          }
+        ],
+        "usesPerTurn": null
+      }
+    ]
+  },
+  {
+    "id": "vaca_g0_pid_sampan",
+    "name": "ผิดสัมพันธ์",
+    "type": "QUICK_UNIT",
+    "grade": 0,
+    "power": 1,
+    "guard": 6,
+    "drive": 1,
+    "clan": "บาลีไวยากรณ์",
+    "race": "วาจา",
+    "image": "vaca_g0_pid_sampan.png",
+    "quantity": 4,
+    "skills": ["skill_g0_pid_sampan_drive"],
+    "skillDefinitions": [
+      {
+        "id": "skill_g0_pid_sampan_drive",
+        "name": "ผิดสัมพันธ์ Drive Check",
+        "description": "เมื่อไดร์ฟเช็คพบยูนิทนี้ เลือกยูนิท 1 ใบ พลังโจมตี +6",
+        "timing": "ON_DRIVE_CHECK",
+        "condition": null,
+        "cost": null,
+        "effects": [
+          {
+            "type": "POWER_UP",
+            "target": {
+              "type": "CHOOSE_YOUR_UNIT"
+            },
+            "amount": 6,
+            "duration": "UNTIL_END_OF_TURN"
+          }
+        ],
+        "usesPerTurn": null
+      }
+    ]
+  },
+  {
+    "id": "vaca_g0_kamlangjai",
+    "name": "กำลังใจ",
+    "type": "QUICK_UNIT",
+    "grade": 0,
+    "power": 1,
+    "guard": 0,
+    "drive": 1,
+    "clan": "บาลีไวยากรณ์",
+    "race": "วาจา",
+    "image": "vaca_g0_kamlangjai.png",
+    "quantity": 4,
+    "skills": ["skill_g0_kamlangjai_drive", "skill_g0_kamlangjai_guard"],
+    "skillDefinitions": [
+      {
+        "id": "skill_g0_kamlangjai_drive",
+        "name": "กำลังใจ Drive Check",
+        "description": "เมื่อไดร์ฟเช็คพบยูนิทนี้ ยูนิทในแนวหน้าทุกใบ พลังโจมตี +2",
+        "timing": "ON_DRIVE_CHECK",
+        "condition": null,
+        "cost": null,
+        "effects": [
+          {
+            "type": "POWER_UP",
+            "target": {
+              "type": "FRONT_UNIT"
+            },
+            "amount": 2,
+            "duration": "UNTIL_END_OF_TURN"
+          }
+        ],
+        "usesPerTurn": null
+      },
+      {
+        "id": "skill_g0_kamlangjai_guard",
+        "name": "กำลังใจ Guard Skill",
+        "description": "เมื่อคอลยูนิทนี้ลงแดนพิทักษ์ ทิ้งการ์ดบนมือ 1 ใบ แล้วในครั้งนั้นจะไม่ถูกโจมตี",
+        "timing": "ON_CALL",
+        "condition": null,
+        "cost": {
+          "discardFromHand": 1
+        },
+        "effects": [
+          {
+            "type": "PREVENT_DAMAGE",
+            "target": {
+              "type": "SELF"
+            },
+            "amount": null,
+            "duration": "UNTIL_END_OF_BATTLE"
+          }
+        ],
+        "usesPerTurn": null
+      }
+    ]
+  },
+  {
+    "id": "vaca_g0_purisa",
+    "name": "ปุริส",
+    "type": "UNIT",
+    "grade": 0,
+    "power": 1,
+    "guard": 6,
+    "drive": 1,
+    "clan": "บาลีไวยากรณ์",
+    "race": "ปุงลิงค์",
+    "image": "vaca_g0_purisa.png",
+    "quantity": 2,
+    "skills": ["skill_g0_purisa_ride"],
+    "skillDefinitions": [
+      {
+        "id": "skill_g0_purisa_ride",
+        "name": "ปุริส On Ride",
+        "description": "เมื่อยูนิทนี้ถูกไรด์ทับในช่องเมนยูนิท ถ้ายูนิทนั้นเปิดเผ่าปุงลิงค์ จั่วการ์ด 1 ใบ",
+        "timing": "ON_RIDE",
+        "condition": null,
+        "cost": null,
+        "effects": [
+          {
+            "type": "DRAW",
+            "target": {
+              "type": "PLAYER"
+            },
+            "amount": 1,
+            "duration": "INSTANT"
+          }
+        ],
+        "usesPerTurn": null
+      }
+    ]
+  },
+  {
+    "id": "vaca_g0_samaneera",
+    "name": "สามเณร",
+    "type": "UNIT",
+    "grade": 0,
+    "power": 1,
+    "guard": 6,
+    "drive": 1,
+    "clan": "บาลีไวยากรณ์",
+    "race": "ปุงลิงค์",
+    "image": "vaca_g0_samaneera.png",
+    "quantity": 2,
+    "skills": ["skill_g0_samaneera_ride"],
+    "skillDefinitions": [
+      {
+        "id": "skill_g0_samaneera_ride",
+        "name": "สามเณร On Ride",
+        "description": "เมื่อยูนิทนี้ถูกไรด์ทับในช่องเมนยูนิท ถ้ายูนิทนั้นเปิดเผ่าปุงลิงค์ คอลยูนิทนี้ลงช่อง Sideยูนิทจากโซล",
+        "timing": "ON_RIDE",
+        "condition": null,
+        "cost": null,
+        "effects": [
+          {
+            "type": "CALL_FROM_SOUL",
+            "target": {
+              "type": "SELF"
+            },
+            "amount": 1,
+            "duration": "PERMANENT"
+          }
+        ],
+        "usesPerTurn": null
+      }
+    ]
+  }
+]

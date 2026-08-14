@@ -1,1 +1,111 @@
-[]
+[
+  {
+    "id": "vaca_event_pai_tong",
+    "name": "ไปท่องกัน!!!",
+    "type": "EVENT",
+    "grade": 0,
+    "power": 0,
+    "guard": 0,
+    "drive": 0,
+    "clan": "บาลีไวยากรณ์",
+    "race": "เกี่ยวกับบาลี",
+    "image": "vaca_event_pai_tong.png",
+    "quantity": 1,
+    "skills": ["skill_event_pai_tong_auto"],
+    "skillDefinitions": [
+      {
+        "id": "skill_event_pai_tong_auto",
+        "name": "ไปท่องกัน!!! Auto",
+        "description": "ในเทิร์นของคุณ ทิ้งการ์ดบนมือ 1 ใบ แล้วจั่วการ์ด 2 ใบ",
+        "timing": "MAIN_PHASE",
+        "condition": null,
+        "cost": {
+          "discardFromHand": 1
+        },
+        "effects": [
+          {
+            "type": "DRAW",
+            "target": {
+              "type": "PLAYER"
+            },
+            "amount": 2,
+            "duration": "INSTANT"
+          }
+        ],
+        "usesPerTurn": 1
+      }
+    ]
+  },
+  {
+    "id": "vaca_event_ao_keng",
+    "name": "เอาเก็งข้อสอบไป!!!",
+    "type": "EVENT",
+    "grade": 0,
+    "power": 0,
+    "guard": 0,
+    "drive": 0,
+    "clan": "บาลีไวยากรณ์",
+    "race": "เกี่ยวกับบาลี",
+    "image": "vaca_event_ao_keng.png",
+    "quantity": 1,
+    "skills": ["skill_event_ao_keng_auto"],
+    "skillDefinitions": [
+      {
+        "id": "skill_event_ao_keng_auto",
+        "name": "เอาเก็งข้อสอบไป!!! Auto",
+        "description": "เลือก Side ยูนิทของคุณ 1 ใบ เมื่อยูนิทนั้นโจมตี จะทำการไดร์ฟเช็ค จนจบเทิร์น",
+        "timing": "MAIN_PHASE",
+        "condition": null,
+        "cost": null,
+        "effects": [
+          {
+            "type": "DRIVE_UP",
+            "target": {
+              "type": "CHOOSE_YOUR_UNIT"
+            },
+            "amount": 1,
+            "duration": "UNTIL_END_OF_TURN"
+          }
+        ],
+        "usesPerTurn": 1
+      }
+    ]
+  },
+  {
+    "id": "vaca_event_kud_kui",
+    "name": "ขุดคุ้ยหาเก็ง",
+    "type": "EVENT",
+    "grade": 0,
+    "power": 0,
+    "guard": 0,
+    "drive": 0,
+    "clan": "บาลีไวยากรณ์",
+    "race": "เกี่ยวกับบาลี",
+    "image": "vaca_event_kud_kui.png",
+    "quantity": 1,
+    "skills": ["skill_event_kud_kui_auto"],
+    "skillDefinitions": [
+      {
+        "id": "skill_event_kud_kui_auto",
+        "name": "ขุดคุ้ยหาเก็ง Auto",
+        "description": "ในเทิร์นของคุณ ทิ้งการ์ดบนมือ 1 ใบ แล้วจั่วการ์ด 2 ใบ",
+        "timing": "MAIN_PHASE",
+        "condition": null,
+        "cost": {
+          "discardFromHand": 1
+        },
+        "effects": [
+          {
+            "type": "DRAW",
+            "target": {
+              "type": "PLAYER"
+            },
+            "amount": 2,
+            "duration": "INSTANT"
+          }
+        ],
+        "usesPerTurn": 1
+      }
+    ]
+  }
+]

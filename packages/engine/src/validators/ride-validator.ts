@@ -1,8 +1,9 @@
-﻿import type { GameState } from '../state/game-state.js';
+import type { GameState } from '../state/game-state.js';
 import type { PlayerId } from '../models/player.js';
 import type { ValidationResult } from './phase-validator.js';
 import { validateAll, validateCurrentPlayer, validatePhase, validateGameStarted, validateGameNotEnded } from './phase-validator.js';
 import { Phase } from '../constants/phases.js';
+import { MAX_RIDES_PER_TURN } from '../constants/game-rules.js';
 import { findCard } from '../zones/zone-operations.js';
 
 export function validateRide(state: GameState, playerId: PlayerId, cardInstanceId: string): ValidationResult {

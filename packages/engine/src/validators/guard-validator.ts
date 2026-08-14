@@ -1,4 +1,4 @@
-﻿import type { GameState } from '../state/game-state.js';
+import type { GameState } from '../state/game-state.js';
 import type { PlayerId } from '../models/player.js';
 import type { ValidationResult } from './phase-validator.js';
 import { validateAll, validatePhase, validateGameStarted, validateGameNotEnded } from './phase-validator.js';
@@ -41,6 +41,9 @@ export function validateDeclareGuard(
     const card = findCard(defender.hand, cid);
     if (!card) {
       return { valid: false, reason: 'Card not found in hand' };
+    }
+    if (bs.restrictGuardGrade0Normal && card.definition.grade === 0 && card.definition.type === 'UNIT') {
+      return { valid: false, reason: 'Grade 0 Normal units cannot guard this battle due to RESTRICT_GUARD' };
     }
   }
 

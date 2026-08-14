@@ -1,0 +1,37 @@
+[
+  {
+    "id": "vaca_emperor_pra_ek",
+    "name": "พระเอก มาแล้ว!!",
+    "type": "EMPEROR",
+    "grade": 0,
+    "power": 0,
+    "guard": 0,
+    "drive": 0,
+    "clan": "บาลีไวยากรณ์",
+    "race": "ปุงลิงค์",
+    "image": "vaca_emperor_pra_ek.png",
+    "quantity": 1,
+    "skills": ["skill_emperor_pra_ek_cont"],
+    "skillDefinitions": [
+      {
+        "id": "skill_emperor_pra_ek_cont",
+        "name": "Emperor Zone Boost",
+        "description": "ในเทิร์นของคุณ ยูนิททุกใบในสนามได้รับพลังโจมตี +2",
+        "timing": "EMPEROR",
+        "condition": null,
+        "cost": null,
+        "effects": [
+          {
+            "type": "POWER_UP",
+            "target": {
+              "type": "ALL_YOUR_UNITS"
+            },
+            "amount": 2,
+            "duration": "PERMANENT"
+          }
+        ],
+        "usesPerTurn": null
+      }
+    ]
+  }
+]
